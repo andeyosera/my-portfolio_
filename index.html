@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Andey Osera — Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f5f2;
+  --surface:#efecea;
+  --border:#e0dcd7;
+  --ink:#1a1814;
+  --muted:#8a8580;
+  --accent:#2c5f4a;
+  --accent2:#c17f3e;
+  --white:#ffffff;
+}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory;font-size:13px}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden}
+section{height:100vh;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;padding:5rem 7rem;position:relative;border-bottom:1px solid var(--border)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.6rem 7rem;background:rgba(247,245,242,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:400;color:var(--ink);letter-spacing:0.02em}
+.nav-links{display:flex;gap:2.5rem}
+.nav-links a{font-size:11px;letter-spacing:0.18em;color:var(--muted);text-decoration:none;text-transform:uppercase;transition:color 0.3s;font-weight:300}
+.nav-links a:hover{color:var(--accent)}
+.nav-badge{font-size:10px;letter-spacing:0.15em;color:var(--accent);border:1px solid var(--accent);padding:4px 12px;font-weight:300}
+
+/* Hero */
+.hero-wrap{max-width:960px;width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4rem}
+.hero-eyebrow{font-size:10px;letter-spacing:0.35em;color:var(--accent);text-transform:uppercase;margin-bottom:1.8rem;font-weight:400}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:300;line-height:1.05;color:var(--ink);margin-bottom:0.3rem}
+.hero-name-italic{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:300;font-style:italic;line-height:1.05;color:var(--accent);margin-bottom:2rem}
+.hero-desc{font-size:11px;color:var(--muted);max-width:380px;line-height:2;margin-bottom:3rem;font-weight:300}
+.hero-cta{display:flex;gap:1rem;align-items:center}
+.btn-fill{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:0.8rem 2rem;border:none;cursor:pointer;transition:background 0.3s;text-decoration:none;font-family:'DM Sans',sans-serif;font-weight:300;display:inline-block}
+.btn-fill:hover{background:var(--accent)}
+.btn-line{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;background:transparent;color:var(--muted);padding:0.8rem 2rem;border:1px solid var(--border);cursor:pointer;transition:all 0.3s;text-decoration:none;font-family:'DM Sans',sans-serif;font-weight:300;display:inline-block}
+.btn-line:hover{border-color:var(--ink);color:var(--ink)}
+
+/* Profile photo */
+.hero-photo{width:180px;height:180px;border-radius:50%;object-fit:cover;border:3px solid var(--border);flex-shrink:0}
+.hero-photo-placeholder{width:180px;height:180px;border-radius:50%;background:var(--surface);border:3px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Playfair Display',serif;font-size:3rem;color:var(--muted)}
+
+/* About */
+.about-wrap{max-width:960px;width:100%;display:grid;grid-template-columns:5fr 4fr;gap:7rem;align-items:start}
+.section-label{font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--muted);margin-bottom:2.5rem;display:flex;align-items:center;gap:1rem}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.about-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;line-height:1.25;color:var(--ink);margin-bottom:1.8rem}
+.about-title em{font-style:italic;color:var(--accent)}
+.about-p{font-size:11px;color:var(--muted);line-height:2.1;margin-bottom:1rem;font-weight:300}
+.skills-label{font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem}
+.skills-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.skill-row{display:flex;justify-content:space-between;align-items:center;padding:0.7rem 0;border-bottom:1px solid var(--border)}
+.skill-name{font-size:11px;color:var(--ink);font-weight:300}
+.skill-type{font-size:9px;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase}
+
+/* Projects */
+.projects-wrap{max-width:960px;width:100%}
+.projects-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem}
+.projects-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;color:var(--ink)}
+.projects-title em{font-style:italic;color:var(--accent)}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.proj-card{background:var(--bg);padding:2rem 1.8rem;transition:background 0.3s;position:relative}
+.proj-card:hover{background:var(--white)}
+.proj-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:300;color:var(--border);margin-bottom:1.2rem;line-height:1}
+.proj-title{font-size:13px;font-weight:400;color:var(--ink);margin-bottom:0.6rem;letter-spacing:-0.01em}
+.proj-desc{font-size:10px;color:var(--muted);line-height:1.9;margin-bottom:1.5rem;font-weight:300}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px}
+.proj-tag{font-size:9px;letter-spacing:0.1em;color:var(--muted);background:var(--surface);padding:3px 8px;border:1px solid var(--border)}
+.proj-arrow{position:absolute;top:2rem;right:2rem;font-size:11px;color:var(--accent);opacity:0;transition:opacity 0.3s;text-decoration:none}
+.proj-card:hover .proj-arrow{opacity:1}
+
+/* Contact */
+.contact-wrap{max-width:960px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center}
+.contact-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:300;line-height:1.15;color:var(--ink);margin-bottom:1.2rem}
+.contact-title em{font-style:italic;color:var(--accent)}
+.contact-sub{font-size:11px;color:var(--muted);line-height:2;margin-bottom:2.5rem;font-weight:300}
+.avail{display:flex;align-items:center;gap:0.8rem}
+.avail-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.avail-text{font-size:10px;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase}
+.clink{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--border);text-decoration:none;transition:all 0.3s}
+.clink:hover .cl{color:var(--accent)}
+.clink:hover .ca{transform:translate(2px,-2px);color:var(--accent)}
+.cl{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);transition:color 0.3s;font-weight:300}
+.ca{font-size:12px;color:var(--border);transition:all 0.3s}
+.footer-note{font-size:9px;letter-spacing:0.12em;color:var(--border);margin-top:2rem;text-transform:uppercase}
+
+/* Fade in */
+.fi{opacity:0;transform:translateY(16px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fi.in{opacity:1;transform:none}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}.d4{transition-delay:0.4s}.d5{transition-delay:0.5s}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Andey Osera</div>
+  <div class="nav-links">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-badge">Open to work</div>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-wrap">
+    <div>
+      <p class="hero-eyebrow fi">Full Stack Developer — Nairobi, Kenya</p>
+      <div class="hero-name fi d1">Andey</div>
+      <div class="hero-name-italic fi d2">Osera.</div>
+      <p class="hero-desc fi d3">I design and build complete web products — clean interfaces, robust APIs, and reliable deployments. From idea to production.</p>
+      <div class="hero-cta fi d4">
+        <a href="#projects" class="btn-fill">View Work</a>
+        <a href="#contact" class="btn-line">Let's Talk</a>
+      </div>
+    </div>
+    <!--
+      PROFILE PHOTO INSTRUCTIONS:
+      1. Save your photo as "photo.jpg" in the same folder as this index.html
+      2. Delete the <div class="hero-photo-placeholder"> element below
+      3. Replace it with: <img src="photo.jpg" alt="Andey Osera" class="hero-photo fi d3" />
+    -->
+    <div class="hero-photo-placeholder fi d3">A</div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="about-wrap">
+    <div>
+      <div class="section-label fi">About me</div>
+      <h2 class="about-title fi d1">Building things that<br/>work <em>beautifully</em></h2>
+      <p class="about-p fi d2">Based in Nairobi, Kenya. I am a full stack developer with a strong eye for design and a deep appreciation for clean, maintainable code.</p>
+      <p class="about-p fi d3">I work across the whole stack — React and Next.js frontends, Node.js + Express backends, MySQL and PostgreSQL databases, REST APIs, and end-to-end deployments using Railway, Vercel and GitHub Actions.</p>
+      <p class="about-p fi d4">Currently open to freelance projects and collaborations with teams building meaningful products.</p>
+    </div>
+    <div class="fi d2">
+      <div class="skills-label">Tech stack</div>
+      <div class="skill-row"><span class="skill-name">React + Next.js</span><span class="skill-type">Frontend</span></div>
+      <div class="skill-row"><span class="skill-name">Node.js + Express</span><span class="skill-type">Backend</span></div>
+      <div class="skill-row"><span class="skill-name">TypeScript</span><span class="skill-type">Language</span></div>
+      <div class="skill-row"><span class="skill-name">MySQL + PostgreSQL</span><span class="skill-type">Database</span></div>
+      <div class="skill-row"><span class="skill-name">Prisma ORM</span><span class="skill-type">Database</span></div>
+      <div class="skill-row"><span class="skill-name">REST APIs</span><span class="skill-type">Integration</span></div>
+      <div class="skill-row"><span class="skill-name">Tailwind CSS</span><span class="skill-type">Styling</span></div>
+      <div class="skill-row"><span class="skill-name">GitHub Actions</span><span class="skill-type">CI/CD</span></div>
+      <div class="skill-row"><span class="skill-name">Vercel + Railway</span><span class="skill-type">Deployment</span></div>
+      <div class="skill-row"><span class="skill-name">AI Integration</span><span class="skill-type">AI/ML</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="projects-wrap">
+    <div class="projects-header fi">
+      <div>
+        <div class="section-label" style="margin-bottom:1rem">Selected work</div>
+        <h2 class="projects-title">Things I've <em>built</em></h2>
+      </div>
+    </div>
+    <div class="projects-grid fi d2">
+
+      <div class="proj-card">
+        <div class="proj-num">01</div>
+        <div class="proj-title">Task Manager App</div>
+        <p class="proj-desc">A full stack task management app with a complete REST API, CRUD operations and a clean frontend. Fully deployed end-to-end.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Node.js</span>
+          <span class="proj-tag">Express</span>
+          <span class="proj-tag">HTML/CSS</span>
+          <span class="proj-tag">Railway</span>
+          <span class="proj-tag">Vercel</span>
+        </div>
+        <a href="https://task-manager-frontend-bice-five.vercel.app" target="_blank" class="proj-arrow">↗</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-num">02</div>
+        <div class="proj-title">Aurum Restaurant</div>
+        <p class="proj-desc">Fine dining website with an online reservation system, email confirmations, React + Vite frontend and an Express API with GitHub Actions CI/CD.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">React</span>
+          <span class="proj-tag">Vite</span>
+          <span class="proj-tag">Express</span>
+          <span class="proj-tag">Nodemailer</span>
+          <span class="proj-tag">CI/CD</span>
+        </div>
+        <a href="https://aurum-restaurant-zeta.vercel.app" target="_blank" class="proj-arrow">↗</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-num">03</div>
+        <div class="proj-title">Nexus Business Dashboard</div>
+        <p class="proj-desc">A full stack SaaS dashboard with authentication, customer management, revenue analytics, CSV export and AI-powered business insights.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Next.js</span>
+          <span class="proj-tag">TypeScript</span>
+          <span class="proj-tag">Prisma</span>
+          <span class="proj-tag">Supabase</span>
+          <span class="proj-tag">AI</span>
+        </div>
+        <a href="https://business-dashboard-z6lx.vercel.app" target="_blank" class="proj-arrow">↗</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div>
+      <div class="section-label fi">Get in touch</div>
+      <h2 class="contact-title fi d1">Let's build<br/>something <em>great</em></h2>
+      <p class="contact-sub fi d2">Open to freelance projects, contract work and exciting collaborations. Based in Nairobi — available worldwide remotely.</p>
+      <div class="avail fi d3">
+        <div class="avail-dot"></div>
+        <span class="avail-text">Available for new projects</span>
+      </div>
+    </div>
+    <div class="fi d2">
+      <a href="mailto:hello@andeyosera.dev" class="clink"><span class="cl">Email</span><span class="ca">↗</span></a>
+      <a href="https://github.com/andeyosera" target="_blank" class="clink"><span class="cl">GitHub</span><span class="ca">↗</span></a>
+      <a href="#" class="clink"><span class="cl">LinkedIn</span><span class="ca">↗</span></a>
+      <a href="#" class="clink"><span class="cl">Twitter / X</span><span class="ca">↗</span></a>
+      <p class="footer-note">© 2026 Andey Osera. All rights reserved.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
